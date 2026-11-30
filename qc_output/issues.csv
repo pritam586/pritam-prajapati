@@ -1,0 +1,22 @@
+station,variable,start_utc,end_utc,issue,action,rows_affected,evidence
+S01,gps,,,NMEA sentences with bad checksum / no fix,Ignored in clock check,,"4 of 1174 sentences fail checksum, 14 RMC with status V"
+S02,gps,,,NMEA sentences with bad checksum / no fix,Ignored in clock check,,"30 of 1174 sentences fail checksum, 17 RMC with status V"
+S03,gps,,,NMEA sentences with bad checksum / no fix,Ignored in clock check,,"3 of 1174 sentences fail checksum, 13 RMC with status V"
+S04,gps,,,NMEA sentences with bad checksum / no fix,Ignored in clock check,,"4 of 1172 sentences fail checksum, 25 RMC with status V"
+S05,metadata(lat/lon),,,Install-sheet coordinates disagree with GPS,Coordinates replaced by GPS median,,sheet lat 39.57 vs GPS 39.75395 (20.5 km); looks like transposed digits 39.57 -> 39.75
+S05,gps,,,NMEA sentences with bad checksum / no fix,Ignored in clock check,,"1 of 1172 sentences fail checksum, 25 RMC with status V"
+S06,gps,,,NMEA sentences with bad checksum / no fix,Ignored in clock check,,"3 of 1176 sentences fail checksum, 18 RMC with status V"
+S07,gps,,,NMEA sentences with bad checksum / no fix,Ignored in clock check,,"2 of 1172 sentences fail checksum, 24 RMC with status V"
+S08,gps,,,NMEA sentences with bad checksum / no fix,Ignored in clock check,,"8 of 1132 sentences fail checksum, 20 RMC with status V"
+S06,timestamp,2025-03-24 16:10:00,2025-04-11 23:50,"Logger clock reset to local time (MDT, UTC-6) after battery swap / reboot",+6 h added to logger timestamps,2639,"logger time jumps from 16:00 back to 10:10 on 2025-03-24; GPS RMC offset median -6.00 h after reboot, 0 s before"
+S08,all,2025-04-05 00:00,2025-04-05 23:50,Whole day re-sent and appended at end of file,Exact duplicate rows dropped,144,144 rows after 2025-04-11 23:50 are byte-identical to 2025-04-05
+S08,all,2025-03-16 14:00:00,2025-03-18 01:30:00,No data received (SIM data plan ran out),Rows inserted as missing (flag 9); not interpolated,214,no logger rows and no GPS sentences in this window
+S03,temp_c,,,Out-of-range / sensor error code,Set to bad,4,"values: 2025-03-05 14:20=-40, 2025-03-12 03:40=85, 2025-04-02 22:10=-40, 2025-04-08 09:50=85"
+S03,temp_c,2025-03-18 06:00:00,2025-03-21 14:00:00,Sensor stuck (flat-line),Set to bad,481,value frozen at 6.5 for 80.2 h while neighbours vary
+S02,pressure_hpa,2025-03-21 17:20,2025-04-11 23:50,Step change after uncalibrated pressure-board swap,+6.6 hPa offset removed (value - 6.6),3064,"+6.6 hPa jump between 17:10 and 17:20 UTC (11:10-11:20 local); step vs 5 neighbours 6.4..7.1 hPa; before the swap S02 agreed with neighbours, so the old board was fine"
+S07,wind_kmh,2025-03-26 15:40,2025-04-11 23:50,"New anemometer outputs m/s, logged as km/h",Multiplied by 3.6,2354,S07/neighbour wind ratio 1.06 before vs 0.29 after (ratio of ratios 0.275 ~ 1/3.6 = 0.278); drop happens at 15:40 UTC = 09:40 local on the swap day
+S05,rh_pct,2025-03-07 09:00,2025-03-11 00:00,"RH sensor saturated / wetted, drifting to 105 %",Set to bad,523,RH >= 100 % continuously for 3.6 days (up to 105 %) while neighbours were 35-65 % and sunny; drops instantly to 7 % on 03-11 00:10
+S04,rain_mm,2025-03-24 00:00,2025-04-02 16:30,Rain gauge funnel blocked; stored water released when cleaned,Set to bad (zeros are false; the 16:10-16:30 burst is not real rain),1396,"S04 logged 0 mm through the 29 Mar - 1 Apr storm (neighbour median 31.2 mm), then 33.4 mm in 30 min at cleaning time"
+S04,"temp_c, rh_pct",2025-03-15 15:00,2025-04-11 23:50,Daytime warm bias after shield/post repainted,Flagged suspect (not corrected: bias is not constant),3942,"daytime (GHI>300) S04 minus neighbours +0.41 C before vs +2.16 C after, +3.70 C in the last week; night-time unchanged -> radiation error (paint blocking shield vents / less reflective). RH from the same shield is biased low"
+S01,-,,,"Log entry checked, no data problem",None,,"2025-03-02 snow cleared off solar (power) panel; 2025-03-31 snowed in - GHI, timing and power-dependent data all normal"
+S03,-,,,"Log entry checked, no data problem",None,,2025-03-06 / 04-09 routine checks - no data change (but see the temperature faults that the volunteer did not notice)
